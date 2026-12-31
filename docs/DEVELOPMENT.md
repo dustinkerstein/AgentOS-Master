@@ -9,6 +9,14 @@ Informational installation guide. The [Constitution](../governance/CONSTITUTION.
 3. Review the complete diff, including deleted provisions. For a restructure, account for each affected safeguard and flag any deliberate relaxation. Check links, heading anchors, examples, rendered tables and the exact copyable instructions. Verify the Human Mandates file is unchanged in agent-authored commits.
 4. Test affected cases below in disposable targets. Report the revision, checks, limitations and remaining decisions. Update the relevant project record with lasting changes. Keep temporary test outputs and private diagnostics out of the repository.
 
+### Which checks apply?
+
+The installed [review and integration rules](../governance/SOFTWARE.md#review-and-integrate) apply to AgentOS itself and every software project it governs. Identify the checks expected for the target repository and change. A missing expected check blocks integration.
+
+AgentOS ships two workflows for [private instance synchronization](SYNC.md). **Template updates** checks for releases in opted-in private repositories and can propose updates. **Template checks** runs offline tests of the sync tooling on pull requests when Actions is enabled. Its proposal review job runs only for branches beginning with `agentos-template/`.
+
+The broad PR trigger alone does not make **Template checks** a merge requirement. For an unrelated framework change, such as a wording edit to software governance, an absent run does not block merging unless the repository rules or applicable project instructions require it.
+
 ## Acceptance sequence
 
 1. **Working change.** Apply [fresh-session acceptance](../governance/PROJECTS.md#fresh-session-acceptance). Trace the objective, decision, result and next blocker from the maintainer entry point. Record reusable checks with revision, method and limits as in the [baseline](evidence/BASELINE.md). Report unavailable evidence explicitly.
